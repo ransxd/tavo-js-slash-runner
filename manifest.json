@@ -1,0 +1,146 @@
+{
+  "specVersion": 2,
+  "id": "io.github.tavo-jsr.runner",
+  "name": { "$t": "plugin.name" },
+  "version": "1.0.0",
+  "minAppVersion": "1.11.0",
+  "entry": "entry.js",
+  "author": "Tavo JSR Port",
+  "description": { "$t": "plugin.description" },
+  "releaseNotes": { "$t": "releaseNotes.1_0_0" },
+  "localization": {
+    "defaultLocale": "zh-CN",
+    "resources": {
+      "zh-CN": "locales/zh-CN.json",
+      "en": "locales/en.json"
+    }
+  },
+  "permissions": [
+    "message",
+    "chat",
+    "character",
+    "persona",
+    "preset",
+    "lorebook",
+    "regex",
+    "variable",
+    "input",
+    "generate",
+    "file",
+    "tts"
+  ],
+  "contributes": {
+    "htmlFragments": [
+      {
+        "id": "panel",
+        "src": "ui/panel.html",
+        "mount": "/chat"
+      }
+    ],
+    "sidebar": [
+      { "id": "open-panel", "label": { "$t": "actions.openPanel" } },
+      { "id": "reload-scripts", "label": { "$t": "actions.reloadScripts" } }
+    ],
+    "inputActions": [
+      { "id": "open-panel", "label": { "$t": "actions.openPanel" } }
+    ],
+    "settings": {
+      "schema": [
+        {
+          "key": "enableRender",
+          "type": "switch",
+          "label": { "$t": "settings.enableRender.label" },
+          "description": { "$t": "settings.enableRender.description" },
+          "default": true
+        },
+        {
+          "key": "renderDepth",
+          "type": "text",
+          "label": { "$t": "settings.renderDepth.label" },
+          "description": { "$t": "settings.renderDepth.description" },
+          "default": "0"
+        },
+        {
+          "key": "collapseCodeBlock",
+          "type": "select",
+          "label": { "$t": "settings.collapseCodeBlock.label" },
+          "description": { "$t": "settings.collapseCodeBlock.description" },
+          "default": "none",
+          "options": [
+            { "value": "none", "label": { "$t": "settings.collapseCodeBlock.none" } },
+            { "value": "frontend_only", "label": { "$t": "settings.collapseCodeBlock.frontendOnly" } },
+            { "value": "all", "label": { "$t": "settings.collapseCodeBlock.all" } }
+          ]
+        },
+        {
+          "key": "enableMacroLike",
+          "type": "switch",
+          "label": { "$t": "settings.enableMacroLike.label" },
+          "description": { "$t": "settings.enableMacroLike.description" },
+          "default": true
+        },
+        {
+          "key": "enableScripts",
+          "type": "switch",
+          "label": { "$t": "settings.enableScripts.label" },
+          "description": { "$t": "settings.enableScripts.description" },
+          "default": true
+        },
+        {
+          "key": "enablePromptInject",
+          "type": "switch",
+          "label": { "$t": "settings.enablePromptInject.label" },
+          "description": { "$t": "settings.enablePromptInject.description" },
+          "default": true
+        },
+        {
+          "key": "autoLoadCardScripts",
+          "type": "switch",
+          "label": { "$t": "settings.autoLoadCardScripts.label" },
+          "description": { "$t": "settings.autoLoadCardScripts.description" },
+          "default": true
+        },
+        {
+          "key": "useOfflineTailwind",
+          "type": "switch",
+          "label": { "$t": "settings.useOfflineTailwind.label" },
+          "description": { "$t": "settings.useOfflineTailwind.description" },
+          "default": true
+        },
+        {
+          "key": "loadExternalCdn",
+          "type": "switch",
+          "label": { "$t": "settings.loadExternalCdn.label" },
+          "description": { "$t": "settings.loadExternalCdn.description" },
+          "default": true
+        },
+        {
+          "key": "showFloatingOrb",
+          "type": "switch",
+          "label": { "$t": "settings.showFloatingOrb.label" },
+          "description": { "$t": "settings.showFloatingOrb.description" },
+          "default": true
+        },
+        {
+          "key": "themeMode",
+          "type": "select",
+          "label": { "$t": "settings.themeMode.label" },
+          "description": { "$t": "settings.themeMode.description" },
+          "default": "auto",
+          "options": [
+            { "value": "auto", "label": { "$t": "settings.themeMode.auto" } },
+            { "value": "light", "label": { "$t": "settings.themeMode.light" } },
+            { "value": "dark", "label": { "$t": "settings.themeMode.dark" } }
+          ]
+        },
+        {
+          "key": "fixMeowssiahCompat",
+          "type": "switch",
+          "label": { "$t": "settings.fixMeowssiahCompat.label" },
+          "description": { "$t": "settings.fixMeowssiahCompat.description" },
+          "default": true
+        }
+      ]
+    }
+  }
+}

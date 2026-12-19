@@ -1,0 +1,7 @@
+dist/
+release/
+__pycache__/
+*.tpg
+*.log
+.DS_Store
+Thumbs.db

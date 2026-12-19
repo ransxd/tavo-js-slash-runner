@@ -1,0 +1,179 @@
+<link rel="stylesheet" href="/plugins/io.github.tavo-jsr.runner/ui/panel.css">
+<div class="tjsr-root" id="tjsrRoot" data-theme="light">
+  <button type="button" class="tjsr-orb" id="tjsrOrb" title="JS-Slash-Runner">JSR</button>
+
+  <div class="tjsr-backdrop" id="tjsrBackdrop">
+    <div class="tjsr-sheet" role="dialog" aria-label="JS-Slash-Runner 控制台">
+      <div class="tjsr-header">
+        <div class="tjsr-title-wrap">
+          <span class="tjsr-badge">JSR 4.13</span>
+          <span class="tjsr-title">JS-Slash-Runner (Tavo)</span>
+        </div>
+        <button type="button" class="tjsr-close" id="tjsrCloseBtn" aria-label="关闭">×</button>
+      </div>
+
+      <div class="tjsr-tabs" id="tjsrTabs">
+        <button type="button" class="tjsr-tab active" data-tab="scripts">脚本</button>
+        <button type="button" class="tjsr-tab" data-tab="vars">变量</button>
+        <button type="button" class="tjsr-tab" data-tab="terminal">终端与日志</button>
+        <button type="button" class="tjsr-tab" data-tab="tools">音频与探测</button>
+        <button type="button" class="tjsr-tab" data-tab="render">渲染</button>
+      </div>
+
+      <div class="tjsr-body">
+        <!-- Scripts Tab -->
+        <div class="tjsr-pane active" data-pane="scripts">
+          <div class="tjsr-card">
+            <div class="tjsr-card-title">
+              <span>快捷脚本按钮</span>
+              <button type="button" class="tjsr-btn sm" id="tjsrReloadScriptsBtn">重载全部</button>
+            </div>
+            <div id="tjsrQuickButtons" class="tjsr-row">
+              <span class="tjsr-muted">暂无已注册的脚本按钮</span>
+            </div>
+          </div>
+
+          <div class="tjsr-card">
+            <div class="tjsr-card-title">
+              <span>脚本库</span>
+              <div class="tjsr-row">
+                <select id="tjsrScriptScope" class="tjsr-select" style="width:auto;padding:4px 8px;">
+                  <option value="global">全局</option>
+                  <option value="character">角色</option>
+                  <option value="preset">预设</option>
+                </select>
+                <button type="button" class="tjsr-btn sm primary" id="tjsrNewScriptBtn">+ 新建</button>
+                <button type="button" class="tjsr-btn sm" id="tjsrImportToggleBtn">导入 JSON</button>
+              </div>
+            </div>
+            <div id="tjsrImportBox" style="display:none;margin-bottom:10px;">
+              <textarea id="tjsrImportText" class="tjsr-textarea" placeholder="粘贴 TavernHelper 脚本 JSON、脚本数组，或包含 extensions.tavern_helper.scripts 的预设/角色 JSON..."></textarea>
+              <div class="tjsr-row" style="margin-top:6px;">
+                <button type="button" class="tjsr-btn primary sm" id="tjsrImportConfirmBtn">确认导入</button>
+                <button type="button" class="tjsr-btn sm" id="tjsrImportCancelBtn">取消</button>
+              </div>
+            </div>
+            <div id="tjsrEditorBox" style="display:none;margin-bottom:10px;">
+              <input id="tjsrEditId" type="hidden">
+              <input id="tjsrEditName" class="tjsr-input" placeholder="脚本名称" style="margin-bottom:6px;">
+              <textarea id="tjsrEditContent" class="tjsr-textarea" placeholder="在此编写 JS（可直接调用 TavernHelper / eventOn / getVariables / triggerSlash 等）"></textarea>
+              <div class="tjsr-row" style="margin-top:6px;">
+                <button type="button" class="tjsr-btn primary sm" id="tjsrSaveScriptBtn">保存并运行</button>
+                <button type="button" class="tjsr-btn sm" id="tjsrCancelEditBtn">取消</button>
+              </div>
+            </div>
+            <div id="tjsrScriptList"></div>
+          </div>
+        </div>
+
+        <!-- Variables Tab -->
+        <div class="tjsr-pane" data-pane="vars">
+          <div class="tjsr-card">
+            <div class="tjsr-card-title">
+              <span>变量查看与编辑</span>
+              <select id="tjsrVarScope" class="tjsr-select" style="width:auto;padding:4px 8px;">
+                <option value="chat">chat（当前聊天）</option>
+                <option value="global">global（全局）</option>
+                <option value="character">character（当前角色）</option>
+                <option value="preset">preset（当前预设）</option>
+                <option value="message">message（消息级）</option>
+                <option value="script">script（脚本私有）</option>
+              </select>
+            </div>
+            <textarea id="tjsrVarJson" class="tjsr-textarea" style="min-height:260px;"></textarea>
+            <div class="tjsr-row" style="margin-top:8px;">
+              <button type="button" class="tjsr-btn primary" id="tjsrSaveVarBtn">保存变量 JSON</button>
+              <button type="button" class="tjsr-btn" id="tjsrRefreshVarBtn">刷新</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terminal & Logs Tab -->
+        <div class="tjsr-pane" data-pane="terminal">
+          <div class="tjsr-card">
+            <div class="tjsr-card-title"><span>STScript 斜杠命令终端</span></div>
+            <div class="tjsr-row" style="flex-wrap:nowrap;">
+              <input id="tjsrSlashInput" class="tjsr-input" placeholder="/echo Hello {{user}} | /getvar count">
+              <button type="button" class="tjsr-btn primary" id="tjsrRunSlashBtn" style="flex-shrink:0;">执行</button>
+            </div>
+            <div id="tjsrSlashResult" class="tjsr-muted" style="margin-top:6px;white-space:pre-wrap;word-break:break-word;"></div>
+          </div>
+          <div class="tjsr-card">
+            <div class="tjsr-card-title">
+              <span>运行日志</span>
+              <div class="tjsr-row">
+                <button type="button" class="tjsr-btn sm" id="tjsrRefreshLogsBtn">刷新</button>
+                <button type="button" class="tjsr-btn sm danger" id="tjsrClearLogsBtn">清空</button>
+              </div>
+            </div>
+            <div class="tjsr-log-list" id="tjsrLogList"></div>
+          </div>
+        </div>
+
+        <!-- Tools / Audio & Runtime Probe Tab -->
+        <div class="tjsr-pane" data-pane="tools">
+          <div class="tjsr-card">
+            <div class="tjsr-card-title"><span>音频播放器 (BGM / 环境音)</span></div>
+            <div class="tjsr-row" style="margin-bottom:6px;">
+              <select id="tjsrAudioType" class="tjsr-select" style="width:auto;padding:4px 8px;">
+                <option value="bgm">BGM</option>
+                <option value="ambient">Ambient</option>
+              </select>
+              <input id="tjsrAudioUrl" class="tjsr-input" style="flex:1;" placeholder="音频 URL">
+              <button type="button" class="tjsr-btn sm primary" id="tjsrAudioAddBtn">添加</button>
+            </div>
+            <div class="tjsr-row" style="margin-bottom:6px;">
+              <button type="button" class="tjsr-btn sm" id="tjsrAudioPlayBtn">播放</button>
+              <button type="button" class="tjsr-btn sm" id="tjsrAudioPauseBtn">暂停</button>
+              <span id="tjsrAudioNow" class="tjsr-muted">未播放</span>
+            </div>
+            <div id="tjsrAudioList" class="tjsr-muted"></div>
+          </div>
+
+          <div class="tjsr-card">
+            <div class="tjsr-card-title">
+              <span>Tavo API 运行时探测</span>
+              <button type="button" class="tjsr-btn sm" id="tjsrRefreshProbeBtn">重新探测</button>
+            </div>
+            <div id="tjsrProbeBox" class="tjsr-muted">加载中...</div>
+          </div>
+        </div>
+
+        <!-- Render / Quick Settings Tab -->
+        <div class="tjsr-pane" data-pane="render">
+          <div class="tjsr-card">
+            <div class="tjsr-card-title"><span>快捷开关（完整持久化请在插件设置页修改）</span></div>
+            <div class="tjsr-switch-row">
+              <span>启用前端 HTML 渲染</span>
+              <input type="checkbox" id="tjsrOptRender">
+            </div>
+            <div class="tjsr-switch-row">
+              <span>启用 MacroLike 宏替换</span>
+              <input type="checkbox" id="tjsrOptMacro">
+            </div>
+            <div class="tjsr-switch-row">
+              <span>运行后台脚本库</span>
+              <input type="checkbox" id="tjsrOptScripts">
+            </div>
+            <div class="tjsr-switch-row">
+              <span>启用 Prompt 注入 (generation:prepare)</span>
+              <input type="checkbox" id="tjsrOptInject">
+            </div>
+            <div class="tjsr-switch-row">
+              <span>Meowssiah 预设兼容增强</span>
+              <input type="checkbox" id="tjsrOptMeow">
+            </div>
+            <div class="tjsr-switch-row">
+              <span>显示悬浮按钮</span>
+              <input type="checkbox" id="tjsrOptOrb">
+            </div>
+            <div class="tjsr-row" style="margin-top:10px;">
+              <button type="button" class="tjsr-btn primary" id="tjsrRescanBtn">立即重扫消息</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/plugins/io.github.tavo-jsr.runner/ui/panel.js"></script>
